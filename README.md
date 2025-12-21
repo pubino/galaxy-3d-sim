@@ -129,7 +129,3 @@ This simulator was originally written as a Java Applet for web browsers. It has 
 - Sitnikov problem: https://en.wikipedia.org/wiki/Sitnikov_problem
 - N-body problem: https://en.wikipedia.org/wiki/N-body_problem
 - Leapfrog integration: https://en.wikipedia.org/wiki/Leapfrog_integration
-
-## License
-
-Educational/Research use.
