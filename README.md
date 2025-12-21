@@ -1,6 +1,6 @@
 # Galaxy 3D Simulator
 
-A Java-based 3D gravitational N-body simulator that visualizes orbital mechanics and celestial body interactions in three dimensions. This application uses a leapfrog integrator for accurate 3D orbital simulations including Sitnikov problem configurations and various choreographic solutions.
+A Java-based 3D gravitational N-body simulator by Prof. Robert Vanderbei (Princeton University). This application visualizes orbital mechanics and celestial body interactions in three dimensions, using a leapfrog integrator for accurate 3D orbital simulations including Sitnikov problem configurations and various choreographic solutions.
 
 ## Running the Application
 
