@@ -1,6 +1,6 @@
 # Galaxy 3D Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#galaxy-3d-sim).
 
 A Java-based 3D gravitational N-body simulator by Professor Robert Vanderbei, Princeton University. This application visualizes orbital mechanics and celestial body interactions in three dimensions, using a leapfrog integrator for accurate 3D orbital simulations including Sitnikov problem configurations and various choreographic solutions.
 
