@@ -6,7 +6,7 @@ import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
-// import java.net.*;
+import java.net.URI;
 // import java.text.*;
 import javax.swing.*;
 
@@ -38,7 +38,15 @@ public class Galaxy3d extends JApplet implements ActionListener, WindowListener,
 	final int LEAPFROG=2;
 
         public static void main(String[] args) {
-                new AppletFrame(new Galaxy3d(), 1000, 1000);
+                // Enable macOS screen menu bar
+                System.setProperty("apple.laf.useScreenMenuBar", "true");
+                System.setProperty("apple.awt.application.name", "Galaxy 3D Simulator");
+
+                Galaxy3d galaxy = new Galaxy3d();
+                AppletFrame frame = new AppletFrame(galaxy, 1000, 1000);
+
+                // Create macOS menu bar
+                galaxy.setupMenuBar(frame);
         }
 
 	public void init()
@@ -89,6 +97,11 @@ public class Galaxy3d extends JApplet implements ActionListener, WindowListener,
 	    PAUSEPLAY.setToolTipText("Pause the simulation");
 	    APPLY.setToolTipText("Apply the parameters dt and warp");
 
+	    // Disable buttons initially until an instance is selected
+	    START.setEnabled(false);
+	    PAUSEPLAY.setEnabled(false);
+	    APPLY.setEnabled(false);
+
 	    gp = new JPanel();
 	    gp.setLayout(new BoxLayout(gp, BoxLayout.X_AXIS));
 	    gp.add(new JLabel("Instance:"));
@@ -132,21 +145,28 @@ public class Galaxy3d extends JApplet implements ActionListener, WindowListener,
 	}
 
 	public void itemStateChanged(ItemEvent e) {
-	  if (e.getItem().equals("Rosette4")) {dt=0.0005; warp=50; n=3; N.disable();} else 
-	  if (e.getItem().equals("BorderCollie4")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test2")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test3")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test4")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test5")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test6")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test7")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Test8")) {dt=0.0005; warp=50; n=3; N.disable();} else 
-	  if (e.getItem().equals("Test9")) {dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("Sitnikov")) {dt=0.0005; warp=50; n=3; N.disable();} else 
-	  if (e.getItem().equals("Sitnikov2")) {dt=0.0005; warp=50; n=3; N.disable();} else 
+	  if (e.getItem().equals("Rosette4")) {dt=0.0005; warp=50; n=3; N.disable();} else
+	  if (e.getItem().equals("BorderCollie4")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test2")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test3")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test4")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test5")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test6")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test7")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Test8")) {dt=0.0005; warp=50; n=3; N.disable();} else
+	  if (e.getItem().equals("Test9")) {dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("Sitnikov")) {dt=0.0005; warp=50; n=3; N.disable();} else
+	  if (e.getItem().equals("Sitnikov2")) {dt=0.0005; warp=50; n=3; N.disable();} else
 	  {}
 	  DT.setText(""+dt); WARP.setText(""+warp); N.setText(""+n);
+
+	  // Enable buttons when a valid instance is selected
+	  if (!e.getItem().equals("--Select One--")) {
+	    START.setEnabled(true);
+	    PAUSEPLAY.setEnabled(true);
+	    APPLY.setEnabled(true);
+	  }
 	}
 
         public void actionPerformed(ActionEvent e)
@@ -1330,4 +1350,34 @@ cs[2][9]=  -0.00014/Math.sqrt(2); cc[2][9]=   0.00026/Math.sqrt(2);
 	public void windowDeiconified(WindowEvent e) { gc.timer.start(); }
 	public void windowActivated(WindowEvent e) { }
 	public void windowDeactivated(WindowEvent e) { }
+
+	public void setupMenuBar(Frame frame) {
+		MenuBar menuBar = new MenuBar();
+
+		// Controls menu
+		Menu controlsMenu = new Menu("Controls");
+		MenuItem startItem = new MenuItem("Start", new MenuShortcut(KeyEvent.VK_R));
+		MenuItem pauseItem = new MenuItem("Pause", new MenuShortcut(KeyEvent.VK_P));
+		startItem.addActionListener(e -> START.doClick());
+		pauseItem.addActionListener(e -> PAUSEPLAY.doClick());
+		controlsMenu.add(startItem);
+		controlsMenu.add(pauseItem);
+
+		// Help menu
+		Menu helpMenu = new Menu("Help");
+		MenuItem homePageItem = new MenuItem("Prof. Vanderbei's Home Page");
+		homePageItem.addActionListener(e -> {
+			try {
+				Desktop.getDesktop().browse(new URI("https://vanderbei.princeton.edu"));
+			} catch (Exception ex) {
+				ex.printStackTrace();
+			}
+		});
+		helpMenu.add(homePageItem);
+
+		menuBar.add(controlsMenu);
+		menuBar.add(helpMenu);
+
+		frame.setMenuBar(menuBar);
+	}
 }
