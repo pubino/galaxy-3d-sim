@@ -1,5 +1,20 @@
 # Galaxy 3D Simulator
 
+[Run in your browser](https://pubino.github.io/galaxy-3d-sim/).
+
+The browser builds its 13 initial conditions and reference paths from the
+original Java source. Python preserves the canvas's softened drift-and-kick
+update, which the Java program runs under all three integrator labels.
+Azimuth and elevation change the projected view. **Step** advances one
+integration step, and timing edits apply on the next step.
+
+Preview with `docker-compose up --build preview` on http://localhost:8000.
+Run the Java comparison, Python checks, and Chromium tests with
+`docker-compose run --build --rm test`. Run the JavaScript checks with
+`docker-compose run --build --rm js-check`.
+
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#galaxy-3d-sim).
 
 A Java-based 3D gravitational N-body simulator by Professor Robert Vanderbei, Princeton University. This application visualizes orbital mechanics and celestial body interactions in three dimensions, using a leapfrog integrator for accurate 3D orbital simulations including Sitnikov problem configurations and various choreographic solutions.
@@ -45,9 +60,7 @@ open dist/Galaxy3dSimulator.app
 
 ### Numerical Integrators
 
-- **LeapFrog** (default): Symplectic, conserves energy well
-- **TrapNewt**: Trapezoidal with Newton correction
-- **Animate Only**: Display pre-computed paths without integration
+The desktop menu offers LeapFrog, TrapNewt, and Animate Only. Its canvas applies the same softened drift-and-kick update for each selection.
 
 ## Development
 
